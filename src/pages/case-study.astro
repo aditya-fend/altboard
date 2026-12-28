@@ -1,0 +1,219 @@
+---
+import Layout from "../layouts/Layout.astro";
+---
+
+<Layout
+  title="Card case study — AltBoard"
+  description="How a single AltHunt board card was rebuilt in plain HTML and CSS, what changed, and how the same decisions carried into the AltBoard demo catalog."
+>
+  <article class="max-w-3xl">
+    <header>
+      <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
+        Card case study · 28 Dec 2026
+      </p>
+      <h1 class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+        From one reference card to a reusable listing card
+      </h1>
+      <p class="mt-4 text-[15px] leading-relaxed text-muted">
+        AltBoard started as a smaller exercise: rebuild a single product card from the AltHunt
+        weekly board using only HTML and CSS — no framework, no Tailwind, no JavaScript. This page
+        records what matched, what deliberately changed, and how those decisions carry into the
+        cards on this demo board.
+      </p>
+    </header>
+
+    <section aria-labelledby="before-after" class="mt-8">
+      <h2 id="before-after" class="text-lg font-semibold tracking-tight">Before and after</h2>
+      <div class="mt-4 grid gap-4 sm:grid-cols-2">
+        <figure class="min-w-0 rounded-xl border border-line bg-surface p-3 shadow-[var(--shadow-card)]">
+          <img
+            src="/case-study/reference-390.png"
+            alt="Original AltHunt LocalDMS card captured at 390px wide: gold podium card with logo, product name, competitor badge, subtitle, and a footer with rank, category, Read button, and vote controls."
+            width="692"
+            height="292"
+            loading="lazy"
+            class="h-auto w-full rounded-lg border border-line"
+          />
+          <figcaption class="mt-2.5 text-xs leading-relaxed text-muted">
+            <strong class="font-semibold text-ink">Reference</strong> — AltHunt board card (LocalDMS),
+            captured 28 Dec 2026.
+          </figcaption>
+        </figure>
+        <figure class="min-w-0 rounded-xl border border-line bg-surface p-3 shadow-[var(--shadow-card)]">
+          <img
+            src="/case-study/rebuild-375.png"
+            alt="Plain HTML and CSS rebuild of the same card at 375px wide, with a monogram logo, gold podium surface, readable subtitle, and matching footer controls."
+            width="690"
+            height="290"
+            loading="lazy"
+            class="h-auto w-full rounded-lg border border-line"
+          />
+          <figcaption class="mt-2.5 text-xs leading-relaxed text-muted">
+            <strong class="font-semibold text-ink">Rebuild</strong> — plain HTML and CSS at 375px,
+            zero JavaScript.
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section aria-labelledby="matched" class="mt-10">
+      <h2 id="matched" class="text-lg font-semibold tracking-tight">What matched the reference</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/90">
+        <li>
+          <strong class="font-semibold">Podium styling.</strong> The gold surface, layered
+          gradients, border, hover state, and ink tokens came from AltHunt's public CSS
+          (<code class="rounded bg-sunk px-1 py-0.5 text-[12px]">podium-card-gold</code>), not from
+          guesswork.
+        </li>
+        <li>
+          <strong class="font-semibold">Anatomy.</strong> 44px logo well with a competitor badge,
+          product name with a verified mark, “Alternative to …” line, truncated subtitle, and a
+          hairline-separated footer with rank, category, Read action, and segmented vote control.
+        </li>
+        <li>
+          <strong class="font-semibold">Responsive behavior.</strong> The card stays inside its
+          column from 320px to 1280px. The category label truncates before actions collide, and
+          actions never wrap under the rank on narrow screens.
+        </li>
+        <li>
+          <strong class="font-semibold">Semantics.</strong> <code class="rounded bg-sunk px-1 py-0.5 text-[12px]">&lt;article&gt;</code>
+          with an accessible name, real links for the product and Read action, real
+          <code class="rounded bg-sunk px-1 py-0.5 text-[12px]">button</code> elements for votes
+          with labels, and decorative SVGs hidden from assistive tech.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="changed" class="mt-10">
+      <h2 id="changed" class="text-lg font-semibold tracking-tight">What I changed on purpose</h2>
+      <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/90">
+        <li>
+          <strong class="font-semibold">No copied brand artwork.</strong> Logos and the rank medal
+          were replaced with monograms and simple inline SVGs; the halftone decoration is
+          approximated with layered CSS gradients.
+        </li>
+        <li>
+          <strong class="font-semibold">Subtitle contrast.</strong> The reference lowers the 10.5px
+          subtitle with <code class="rounded bg-sunk px-1 py-0.5 text-[12px]">opacity-60</code>.
+          The rebuild keeps the full ink token so the small text stays legible.
+        </li>
+        <li>
+          <strong class="font-semibold">No web font download.</strong> Geist is declared first with
+          a system fallback, so the exercise fetches no font files.
+        </li>
+        <li>
+          <strong class="font-semibold">Honest state.</strong> Vote buttons are static in the
+          plain HTML/CSS exercise; they expose labels but do not pretend to persist anything.
+        </li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="carried" class="mt-10">
+      <h2 id="carried" class="text-lg font-semibold tracking-tight">How it carries into AltBoard</h2>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        The catalog on this site is a different thing — a React island over sample data — but the
+        card contract is the same: a scannable hierarchy, one primary comparison link, 44px touch
+        targets, explicit focus styles, and no nested interactive elements. Around that card, the
+        board adds the states a real directory needs:
+      </p>
+      <ul class="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/90">
+        <li>Search, category, and sort compose together and write to the URL so views are shareable.</li>
+        <li>The empty state keeps the filters visible, explains the result, and offers one reset action.</li>
+        <li>Result counts announce changes through a polite live region.</li>
+        <li>The submission form validates on submit, marks invalid fields with <code class="rounded bg-sunk px-1 py-0.5 text-[12px]">aria-invalid</code>, links errors with <code class="rounded bg-sunk px-1 py-0.5 text-[12px]">aria-describedby</code>, and focuses the first invalid field.</li>
+        <li>Per-product pages are static and ship no JavaScript; only the board and form hydrate.</li>
+      </ul>
+    </section>
+
+    <section aria-labelledby="verification" class="mt-10">
+      <h2 id="verification" class="text-lg font-semibold tracking-tight">Verification</h2>
+      <p class="mt-3 text-sm leading-relaxed text-muted">
+        Measured locally against the production build on 28 Dec 2026. Lab numbers, not field data.
+      </p>
+
+      <div role="region" aria-label="Lighthouse results table" tabindex="0" class="mt-4 overflow-x-auto rounded-xl border border-line bg-surface shadow-[var(--shadow-card)]">
+        <table class="w-full border-collapse text-left text-[13px]">
+          <caption class="sr-only">Lighthouse median scores and transfer size for three AltBoard routes</caption>
+          <thead class="bg-sunk">
+            <tr>
+              <th scope="col" class="px-4 py-2.5 font-semibold">Route</th>
+              <th scope="col" class="px-4 py-2.5 font-semibold">Perf</th>
+              <th scope="col" class="px-4 py-2.5 font-semibold">A11y / BP / SEO</th>
+              <th scope="col" class="px-4 py-2.5 font-semibold">LCP</th>
+              <th scope="col" class="px-4 py-2.5 font-semibold">CLS</th>
+              <th scope="col" class="px-4 py-2.5 font-semibold">Transfer</th>
+              <th scope="col" class="px-4 py-2.5 font-semibold">JS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="border-t border-line">
+              <th scope="row" class="px-4 py-2.5 font-medium"><code>/</code> (mobile)</th>
+              <td class="px-4 py-2.5">100</td>
+              <td class="px-4 py-2.5">100 / 100 / 100</td>
+              <td class="px-4 py-2.5">0.76 s</td>
+              <td class="px-4 py-2.5">0</td>
+              <td class="px-4 py-2.5">90.3 KB</td>
+              <td class="px-4 py-2.5">74.9 KB</td>
+            </tr>
+            <tr class="border-t border-line">
+              <th scope="row" class="px-4 py-2.5 font-medium"><code>/submit/</code> (mobile)</th>
+              <td class="px-4 py-2.5">100</td>
+              <td class="px-4 py-2.5">100 / 100 / 100</td>
+              <td class="px-4 py-2.5">0.75 s</td>
+              <td class="px-4 py-2.5">0</td>
+              <td class="px-4 py-2.5">82.1 KB</td>
+              <td class="px-4 py-2.5">71.5 KB</td>
+            </tr>
+            <tr class="border-t border-line">
+              <th scope="row" class="px-4 py-2.5 font-medium"><code>/alternatives/doclane/</code> (mobile)</th>
+              <td class="px-4 py-2.5">100</td>
+              <td class="px-4 py-2.5">100 / 100 / 100</td>
+              <td class="px-4 py-2.5">0.75 s</td>
+              <td class="px-4 py-2.5">0</td>
+              <td class="px-4 py-2.5">9.0 KB</td>
+              <td class="px-4 py-2.5">0 KB</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-2 text-xs leading-relaxed text-muted">
+        Lighthouse 13.9.1, Chromium 159, median of 3 runs per route; desktop preset also scored
+        100 across all four categories on the same routes (LCP 0.20–0.21 s).
+      </p>
+
+      <ul class="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-ink/90">
+        <li>
+          <strong class="font-semibold">axe-core 4.14.1:</strong> 0 violations across 32 checks — 4
+          routes (board, submit, product detail, case study) × 2 color schemes (light/dark) × 4
+          viewports (320/375/768/1280px), with no horizontal overflow and no console errors.
+        </li>
+        <li>
+          <strong class="font-semibold">Playwright functional pass:</strong> 22/22 checks — filters
+          and URL sync, deep links, empty-state reset, form errors with focus management, success
+          state, and keyboard order with a visible 2px focus outline.
+        </li>
+        <li>
+          <strong class="font-semibold">Static build:</strong> Astro 7.5.3 with
+          <code class="rounded bg-sunk px-1 py-0.5 text-[12px]">astro check</code> reporting 0
+          errors/warnings/hints, 12 pages generated, 14 unit tests passing for filter and
+          validation logic.
+        </li>
+      </ul>
+      <p class="mt-3 text-xs leading-relaxed text-muted">
+        Caveats: the catalog is fictional sample data and the form does not submit anywhere. The
+        JS figure on the board is mostly the React runtime for the two islands; it is a trade-off
+        for interactive filtering, while every product page stays at zero JavaScript. Checks ran in
+        Chromium only, with no screen-reader pass yet.
+      </p>
+    </section>
+
+    <div class="mt-10 flex flex-wrap items-center gap-3 border-t border-line pt-6">
+      <a href="/" class="inline-flex h-11 items-center rounded-lg bg-accent px-4 text-[13px] font-semibold text-accent-contrast transition-colors hover:bg-accent-hover">
+        Open the board
+      </a>
+      <a href="/submit/" class="inline-flex h-11 items-center rounded-lg border border-line bg-surface px-4 text-[13px] font-semibold transition-colors hover:bg-sunk">
+        Try the submit form
+      </a>
+    </div>
+  </article>
+</Layout>

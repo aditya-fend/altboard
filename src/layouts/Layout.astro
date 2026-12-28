@@ -1,0 +1,91 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description: string;
+}
+
+const { title, description } = Astro.props;
+const pathname = Astro.url.pathname;
+const nav = [
+  { href: "/", label: "Board", match: (p: string) => p === "/" || p.startsWith("/alternatives") },
+  { href: "/case-study/", label: "Case study", match: (p: string) => p.startsWith("/case-study") },
+  { href: "/submit/", label: "Submit", match: (p: string) => p.startsWith("/submit") },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="generator" content={Astro.generator} />
+    <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090b" media="(prefers-color-scheme: dark)" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="min-h-screen bg-bg text-ink">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-surface focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:shadow-md"
+    >
+      Skip to content
+    </a>
+
+    <div class="mx-auto flex min-h-screen w-full max-w-5xl flex-col px-4 sm:px-6 lg:px-8">
+      <header class="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-b border-line py-3">
+        <a href="/" class="flex items-center gap-2 rounded-md text-sm font-semibold tracking-tight">
+          <span
+            class="grid h-7 w-7 place-items-center rounded-md bg-ink font-mono text-[11px] font-bold text-bg"
+            aria-hidden="true">AB</span
+          >
+          <span>AltBoard</span>
+        </a>
+
+        <nav aria-label="Primary">
+          <ul class="flex flex-wrap items-center gap-1 text-sm">
+            {
+              nav.map((item) => {
+                const isActive = item.match(pathname);
+                return (
+                  <li>
+                    <a
+                      href={item.href}
+                      aria-current={isActive ? "page" : undefined}
+                      class:list={[
+                        "inline-flex h-9 items-center rounded-md px-2.5 font-medium transition-colors",
+                        isActive
+                          ? "bg-accent-soft text-accent"
+                          : "text-muted hover:bg-sunk hover:text-ink",
+                      ]}
+                    >
+                      {item.label}
+                    </a>
+                  </li>
+                );
+              })
+            }
+          </ul>
+        </nav>
+      </header>
+
+      <main id="main" class="flex-1 py-8 sm:py-10" tabindex="-1">
+        <slot />
+      </main>
+
+      <footer class="border-t border-line py-6 text-xs leading-relaxed text-muted">
+        <p>
+          <strong class="font-semibold text-ink">Portfolio demo.</strong> AltBoard is a synthetic catalog:
+          products, competitors, pricing, and comparisons are sample data, not real listings. Not affiliated
+          with AltHunt.
+        </p>
+        <p class="mt-1.5">
+          Built with Astro 7, React 19 islands, and Tailwind CSS 4. <a href="/case-study/" class="font-medium text-accent underline underline-offset-2 hover:text-accent-hover">Read the card case study</a>.
+        </p>
+      </footer>
+    </div>
+  </body>
+</html>

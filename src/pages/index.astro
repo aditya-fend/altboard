@@ -1,0 +1,57 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Board from "../components/Board.tsx";
+import { categories, products, type FilterState } from "../data/products";
+
+// Filters are hydrated and deep-linked on the client; the static build has no query string.
+const initial: FilterState = { query: "", category: "All", sort: "rank" };
+---
+
+<Layout
+  title="AltBoard — a weekly board for software alternatives"
+  description="AltBoard is a portfolio demo: a fast, accessible directory board for alternative software with search, filters, a submission form, and static product pages."
+>
+  <section aria-labelledby="hero-heading" class="max-w-2xl">
+    <p class="font-mono text-[11px] font-medium uppercase tracking-[0.12em] text-accent">
+      Weekly alternatives board · Portfolio demo
+    </p>
+    <h1 id="hero-heading" class="mt-2 text-3xl font-semibold tracking-tight sm:text-4xl">
+      Find the calmer alternative to the tool you already outgrew.
+    </h1>
+    <p class="mt-3 text-[15px] leading-relaxed text-muted">
+      A sample catalog of eight products across six categories. Search, filter, and sort without
+      leaving the page — each listing links to a static comparison page.
+    </p>
+  </section>
+
+  <Board client:load products={products} categories={categories} initial={initial} />
+
+  <section aria-labelledby="how-heading" class="mt-12 border-t border-line pt-6">
+    <h2 id="how-heading" class="text-base font-semibold tracking-tight">
+      What this demo shows
+    </h2>
+    <dl class="mt-4 grid gap-4 sm:grid-cols-3">
+      <div class="min-w-0">
+        <dt class="text-[13px] font-semibold">Static pages first</dt>
+        <dd class="mt-1 text-[13px] leading-relaxed text-muted">
+          Astro renders the shell and every comparison page at build time. Only the board and the
+          submit form hydrate.
+        </dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-[13px] font-semibold">State for every case</dt>
+        <dd class="mt-1 text-[13px] leading-relaxed text-muted">
+          Empty results keep the filters in place, explain what happened, and offer one clear
+          action to reset.
+        </dd>
+      </div>
+      <div class="min-w-0">
+        <dt class="text-[13px] font-semibold">Shareable filters</dt>
+        <dd class="mt-1 text-[13px] leading-relaxed text-muted">
+          Search, category, and sort are written to the URL, so a filtered view can be shared or
+          reloaded as-is.
+        </dd>
+      </div>
+    </dl>
+  </section>
+</Layout>
